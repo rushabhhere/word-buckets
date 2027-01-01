@@ -16,7 +16,7 @@ To add a word, add it to a bucket's `words`. To add a bucket, add an entry:
 }
 ```
 
-- `icon` is an emoji, or the path of an image in `public/`, such as `/icons/bomb.svg`.
+- `icon` is an emoji, or the path of an image you add to `public/`, such as `/icons/example.svg`.
 - `note` is optional text shown above the words.
 - Words and buckets are shown alphabetically, whatever their order in the file.
 - The page address comes from the name, up to the first slash: `annoying/irritating` is at `/annoying/`. Renaming a bucket can change its address.

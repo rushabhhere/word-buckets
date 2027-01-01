@@ -111,12 +111,12 @@
   },
   {
     "name": "escape difficulty",
-    "icon": "/icons/sign-out.svg",
+    "icon": "🛟",
     "words": ["obviate", "sidestep", "skirt", "elude", "evade", "dodge"]
   },
   {
     "name": "fake/fraudulent",
-    "icon": "/icons/error.svg",
+    "icon": "🎭",
     "words": ["spurious", "sham", "bogus", "ersatz", "contrived", "plastic", "illusory"]
   },
   {
@@ -257,12 +257,12 @@
   },
   {
     "name": "recklessly daring",
-    "icon": "/icons/bomb.svg",
+    "icon": "💣",
     "words": ["foolhardy", "rash", "heedless", "imprudent", "temerity", "audacious", "unflinching"]
   },
   {
     "name": "reject",
-    "icon": "/icons/no-entry.svg",
+    "icon": "🚫",
     "words": ["abjure", "spurn", "repudiate", "renounce", "disavow", "forswear", "rebuff", "forgo"]
   },
   {

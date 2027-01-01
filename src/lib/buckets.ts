@@ -2,7 +2,7 @@ import data from '../data/buckets.json';
 
 interface BucketEntry {
   name: string;
-  /** An emoji, or the path of an image in public/, such as "/icons/bomb.svg". */
+  /** An emoji, or the path of an image in public/, such as "/icons/example.svg". */
   icon: string;
   /** Optional line shown above the words. */
   note?: string;
