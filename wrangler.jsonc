@@ -1,0 +1,14 @@
+// Tells Cloudflare how to host the site.
+{
+  "name": "word-buckets",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Cloudflare creates the DNS record and certificate for this address.
+  "routes": [{ "pattern": "buckets.rushabhjaveri.com", "custom_domain": true }],
+  // Keep the site on that one address, without a second copy on workers.dev.
+  "workers_dev": false,
+  "preview_urls": false
+}
