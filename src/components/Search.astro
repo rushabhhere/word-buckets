@@ -21,6 +21,8 @@ import Icon from './Icon.astro';
 </dialog>
 
 <script>
+  import { allowedTypos, countTypos } from '../lib/typos';
+
   interface Entry {
     name: string;
     icon: string;
@@ -65,11 +67,22 @@ import Icon from './Icon.astro';
       .replace(/\s+/g, ' ')
       .trim();
 
-  /** 0 when the text starts with the query, 1 when a later word does, 2 for a match elsewhere. */
+  /**
+   * 0 when the text starts with the query, 1 when a later word does, 2 for a match elsewhere.
+   * Without an exact match, 2 plus the number of typos, or -1 when there are too many.
+   */
   const rank = (text: string, query: string) => {
-    const position = normalize(text).indexOf(query);
-    if (position <= 0) return position === 0 ? 0 : -1;
-    return /[^a-z0-9]/.test(normalize(text)[position - 1]) ? 1 : 2;
+    const plain = normalize(text);
+    const position = plain.indexOf(query);
+    if (position === 0) return 0;
+    if (position > 0) return /[^a-z0-9]/.test(plain[position - 1]) ? 1 : 2;
+
+    const allowed = allowedTypos(query.length);
+    if (allowed === 0) return -1;
+    // Tries from the start of each word, so "somone" finds "calm someone down".
+    const starts = [...plain.matchAll(/[a-z0-9]+/g)].map((word) => word.index);
+    const typos = Math.min(...starts.map((start) => countTypos(query, plain.slice(start))));
+    return typos <= allowed ? 2 + typos : -1;
   };
 
   const row = (icon: string, title: string, url: string, context?: string) => {
@@ -129,13 +142,20 @@ import Icon from './Icon.astro';
         if (wordRank >= 0) found.push({ rank: wordRank, item: row(icon, word.text, word.url, name) });
       }
     }
-    found.sort((a, b) => a.rank - b.rank);
+    // If a word starts with the query, it was spelled right, and near misses would only add clutter.
+    const spelledRight = found.some(({ rank }) => rank < 2);
+    const results = spelledRight ? found.filter(({ rank }) => rank <= 2) : found;
+    results.sort((a, b) => a.rank - b.rank);
 
-    list.replaceChildren(...found.map(({ item }) => item));
+    list.replaceChildren(...results.map(({ item }) => item));
     list.scrollTop = 0;
-    status.textContent = found.length
-      ? `${found.length} ${found.length === 1 ? 'result' : 'results'}`
-      : 'No matches. Check the spelling, or try just the first few letters.';
+    if (results.length === 0) {
+      status.textContent = 'No matches. Try another spelling, or just the first few letters.';
+    } else if (results[0].rank > 2) {
+      status.textContent = `No exact match. Did you mean ${results.length === 1 ? 'this' : 'one of these'}?`;
+    } else {
+      status.textContent = `${results.length} ${results.length === 1 ? 'result' : 'results'}`;
+    }
   };
 
   const open = () => {
