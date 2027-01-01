@@ -34,4 +34,8 @@ npm run build    # writes the finished site to dist/
 npm run preview  # serves dist/ locally
 ```
 
-To host it, serve `dist/` from the root of a domain or subdomain.
+## Hosting
+
+The site is at [buckets.rushabhjaveri.com](https://buckets.rushabhjaveri.com). Cloudflare builds and publishes every push to `main`, using the settings in `wrangler.jsonc`.
+
+To host it elsewhere, change `site` in `astro.config.mjs` and serve `dist/` from the root of a domain or subdomain.
