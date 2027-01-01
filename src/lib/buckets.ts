@@ -21,6 +21,15 @@ export const slugify = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+const smallWords = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
+
+/** "remove from a place/post" becomes "Remove from a Place/Post". The first and last words are always capitalised. */
+export const titleCase = (name: string) =>
+  name.replace(/[^\s/-]+/g, (word, start: number) => {
+    const isEdge = start === 0 || start + word.length === name.length;
+    return smallWords.has(word) && !isEdge ? word : word[0].toUpperCase() + word.slice(1);
+  });
+
 /** Alphabetical, skipping a leading note: "(used figuratively) manacle" is filed under m. */
 const sortKey = (word: string) => word.replace(/^\([^)]*\)\s*/, '');
 const alphabetically = (a: string, b: string) => sortKey(a).localeCompare(sortKey(b), 'en');

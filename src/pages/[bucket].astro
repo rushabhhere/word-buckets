@@ -3,7 +3,7 @@ import BucketIcon from '../components/BucketIcon.astro';
 import BucketName from '../components/BucketName.astro';
 import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
-import { buckets, slugify } from '../lib/buckets';
+import { buckets, slugify, titleCase } from '../lib/buckets';
 
 export function getStaticPaths() {
   return buckets.map((bucket, index) => ({
@@ -20,7 +20,7 @@ export function getStaticPaths() {
 const { bucket, previous, next } = Astro.props;
 ---
 
-<Layout title={bucket.name} bucket={bucket} description={`GRE words for "${bucket.name}": ${bucket.words.join(', ')}.`}>
+<Layout title={titleCase(bucket.name)} bucket={bucket} description={`GRE words for "${bucket.name}": ${bucket.words.join(', ')}.`}>
   <article class="bucket">
     <div class="bucket-top">
       <div class="page-icon"><BucketIcon icon={bucket.icon} /></div>
