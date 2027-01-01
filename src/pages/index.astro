@@ -1,0 +1,23 @@
+---
+import BucketIcon from '../components/BucketIcon.astro';
+import Layout from '../layouts/Layout.astro';
+import { buckets } from '../lib/buckets';
+---
+
+<Layout description={`GRE synonyms, sorted into ${buckets.length} buckets.`}>
+  <div class="page-icon"><BucketIcon icon="🪣" /></div>
+  <h1>GRE Word Buckets</h1>
+  <ul class="bucket-list">
+    {
+      buckets.map(({ name, icon, slug }) => (
+        <li>
+          <a href={`/${slug}/`}>
+            <BucketIcon icon={icon} />
+            <span class="bucket-name">{name}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="credit">by <a href="https://rushabhjaveri.com">Rushabh Javeri</a></p>
+</Layout>

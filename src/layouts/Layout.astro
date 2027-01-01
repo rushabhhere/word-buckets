@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/gabarito';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Search from '../components/Search.astro';
+
+interface Props {
+  title?: string;
+  description: string;
+  bucket?: { name: string; icon: string };
+}
+
+const { title, description, bucket } = Astro.props;
+const fullTitle = title ? `${title} | GRE Word Buckets` : 'GRE Word Buckets';
+---
+
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <!-- Swaps in the next page instead of reloading everything. Links still work without it. -->
+    <ClientRouter fallback="swap" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      // Runs before the page is drawn so the saved theme never flashes.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch {}
+        const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : system;
+      })();
+    </script>
+  </head>
+  <body>
+    <Header bucket={bucket} />
+    <main>
+      <slot />
+    </main>
+    <Search />
+  </body>
+</html>
+
+<script>
+  // Left and right arrow keys go through the buckets. This lives here, not on the bucket page,
+  // because scripts that are on every page run only once.
+  const links: Record<string, string> = { ArrowLeft: '[rel="prev"]', ArrowRight: '[rel="next"]' };
+
+  document.addEventListener('keydown', (event) => {
+    const link = links[event.key];
+    // Leaves alone held keys, browser shortcuts such as Alt+Left, and the open search panel.
+    if (!link || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    document.querySelector<HTMLAnchorElement>(`.pager ${link}`)?.click();
+  });
+</script>

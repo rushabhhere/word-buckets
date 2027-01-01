@@ -1,0 +1,10 @@
+---
+// Lets long names such as "respect/appreciation" wrap after the slash on small screens.
+interface Props {
+  name: string;
+}
+
+const parts = Astro.props.name.split(/(?<=\/)/);
+---
+
+<span>{parts.map((part) => <>{part}<wbr /></>)}</span>

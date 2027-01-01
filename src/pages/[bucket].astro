@@ -1,0 +1,49 @@
+---
+import BucketIcon from '../components/BucketIcon.astro';
+import BucketName from '../components/BucketName.astro';
+import Icon from '../components/Icon.astro';
+import Layout from '../layouts/Layout.astro';
+import { buckets, slugify } from '../lib/buckets';
+
+export function getStaticPaths() {
+  return buckets.map((bucket, index) => ({
+    params: { bucket: bucket.slug },
+    // Loops around at both ends, so every page has both arrows.
+    props: {
+      bucket,
+      previous: buckets.at(index - 1)!,
+      next: buckets[(index + 1) % buckets.length],
+    },
+  }));
+}
+
+const { bucket, previous, next } = Astro.props;
+---
+
+<Layout title={bucket.name} bucket={bucket} description={`GRE words for "${bucket.name}": ${bucket.words.join(', ')}.`}>
+  <article class="bucket">
+    <div class="bucket-top">
+      <div class="page-icon"><BucketIcon icon={bucket.icon} /></div>
+      <nav class="pager" aria-label="Previous and next bucket">
+        <a data-astro-prefetch="load" rel="prev" href={`/${previous.slug}/`} title={`${previous.name} (left arrow key)`} aria-label={`Previous: ${previous.name}`} aria-keyshortcuts="ArrowLeft">
+          <Icon name="previous" />
+        </a>
+        <a data-astro-prefetch="load" rel="next" href={`/${next.slug}/`} title={`${next.name} (right arrow key)`} aria-label={`Next: ${next.name}`} aria-keyshortcuts="ArrowRight">
+          <Icon name="next" />
+        </a>
+      </nav>
+    </div>
+    <h1><BucketName name={bucket.name} /></h1>
+    {bucket.note && <p class="note">{bucket.note}</p>}
+    <ul class="word-list">
+      {
+        bucket.words.map((word, index) => (
+          // A word listed twice keeps its anchor on the first one, since ids must be unique.
+          <li id={bucket.words.indexOf(word) === index ? slugify(word) : undefined}>
+            <span>{word}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</Layout>

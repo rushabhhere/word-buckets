@@ -1,0 +1,15 @@
+---
+interface Props {
+  icon: string;
+}
+
+const { icon } = Astro.props;
+---
+
+{
+  icon.startsWith('/') ? (
+    <img class="bucket-icon" src={icon} alt="" />
+  ) : (
+    <span class="bucket-icon" aria-hidden="true">{icon}</span>
+  )
+}

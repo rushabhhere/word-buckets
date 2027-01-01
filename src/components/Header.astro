@@ -1,0 +1,68 @@
+---
+import BucketIcon from './BucketIcon.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** The open bucket, shown after the site name. Left out on other pages. */
+  bucket?: { name: string; icon: string };
+}
+
+const { bucket } = Astro.props;
+---
+
+<header class="site-header">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li>
+        <a class="site-name" href="/"><BucketIcon icon="🪣" />GRE Word Buckets</a>
+      </li>
+      {
+        bucket && (
+          <li class="current" aria-current="page">
+            <BucketIcon icon={bucket.icon} />
+            <span class="current-name">{bucket.name}</span>
+          </li>
+        )
+      }
+    </ol>
+  </nav>
+  <!-- Only the buttons stay in place between pages. The breadcrumb has to change with each one. -->
+  <div class="header-tools" transition:persist="header-tools">
+    <button type="button" id="search-open" aria-label="Search words and buckets" aria-keyshortcuts="/">
+      <Icon name="search" />
+      <span>Search</span>
+      <kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" aria-label="Switch theme">
+      <Icon name="moon" class="when-dark" />
+      <Icon name="sun" class="when-light" />
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+
+  const labelTheme = () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    themeToggle.setAttribute('aria-label', `Switch to ${next} theme`);
+  };
+  labelTheme();
+
+  themeToggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage can be blocked. The theme still changes for this page.
+    }
+    labelTheme();
+  });
+
+  // The incoming page does not know the chosen theme, so hand it over before it is shown.
+  document.addEventListener('astro:before-swap', (event) => {
+    event.newDocument.documentElement.dataset.theme = root.dataset.theme;
+  });
+</script>

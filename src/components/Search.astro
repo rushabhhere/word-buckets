@@ -1,0 +1,183 @@
+---
+import Icon from './Icon.astro';
+---
+
+<dialog id="search" transition:persist="search" aria-label="Search words and buckets">
+  <div class="search-field">
+    <Icon name="search" />
+    <input
+      id="search-input"
+      type="text"
+      placeholder="Search words and buckets"
+      aria-label="Search words and buckets"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+    />
+    <button type="button" id="search-close" aria-label="Close search"><Icon name="close" /></button>
+  </div>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results"></ul>
+</dialog>
+
+<script>
+  interface Entry {
+    name: string;
+    icon: string;
+    url: string;
+    words: { text: string; url: string }[];
+  }
+
+  const dialog = document.querySelector<HTMLDialogElement>('#search')!;
+  const input = document.querySelector<HTMLInputElement>('#search-input')!;
+  const status = document.querySelector<HTMLElement>('#search-status')!;
+  const list = document.querySelector<HTMLUListElement>('#search-results')!;
+
+  let index: Promise<Entry[]> | undefined;
+  const loadIndex = () => {
+    index ??= fetch('/search.json').then((response) => {
+      if (!response.ok) throw new Error(`search.json returned ${response.status}`);
+      return response.json();
+    });
+    index.catch(() => (index = undefined));
+    return index;
+  };
+
+  const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)];
+
+  /** Suggests a random word and a random meaning, taken from two different buckets. */
+  const suggest = (entries: Entry[]) => {
+    const meaning = pick(entries);
+    const words = entries
+      .filter((entry) => entry !== meaning)
+      .flatMap((entry) => entry.words.map(({ text }) => text))
+      .filter((text) => /^[a-z]+$/i.test(text));
+    return `Type a word, such as \u201c${pick(words)}\u201d, or a meaning, such as \u201c${meaning.name.split('/')[0]}\u201d.`;
+  };
+
+  let hint = '';
+
+  const normalize = (text: string) =>
+    text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  /** 0 when the text starts with the query, 1 when a later word does, 2 for a match elsewhere. */
+  const rank = (text: string, query: string) => {
+    const position = normalize(text).indexOf(query);
+    if (position <= 0) return position === 0 ? 0 : -1;
+    return /[^a-z0-9]/.test(normalize(text)[position - 1]) ? 1 : 2;
+  };
+
+  const row = (icon: string, title: string, url: string, context?: string) => {
+    const link = document.createElement('a');
+    link.href = url;
+
+    const image = document.createElement(icon.startsWith('/') ? 'img' : 'span');
+    image.className = 'bucket-icon';
+    if (image instanceof HTMLImageElement) {
+      image.src = icon;
+      image.alt = '';
+    } else {
+      image.textContent = icon;
+      image.setAttribute('aria-hidden', 'true');
+    }
+
+    const name = document.createElement('span');
+    name.textContent = title;
+    link.append(image, name);
+
+    if (context) {
+      const note = document.createElement('span');
+      note.className = 'search-context';
+      note.textContent = `in ${context}`;
+      link.append(' ', note);
+    }
+
+    const item = document.createElement('li');
+    item.append(link);
+    return item;
+  };
+
+  const render = async () => {
+    const query = normalize(input.value);
+    if (!query) {
+      list.replaceChildren();
+      status.textContent = hint;
+      return;
+    }
+
+    let entries: Entry[];
+    try {
+      entries = await loadIndex();
+    } catch {
+      list.replaceChildren();
+      status.textContent = 'Search could not load. Check your connection and try again.';
+      return;
+    }
+    if (query !== normalize(input.value)) return;
+
+    const found: { rank: number; item: HTMLLIElement }[] = [];
+    for (const { name, icon, url, words } of entries) {
+      const bucketRank = rank(name, query);
+      if (bucketRank >= 0) found.push({ rank: bucketRank, item: row(icon, name, url) });
+      for (const word of words) {
+        const wordRank = rank(word.text, query);
+        if (wordRank >= 0) found.push({ rank: wordRank, item: row(icon, word.text, word.url, name) });
+      }
+    }
+    found.sort((a, b) => a.rank - b.rank);
+
+    list.replaceChildren(...found.map(({ item }) => item));
+    list.scrollTop = 0;
+    status.textContent = found.length
+      ? `${found.length} ${found.length === 1 ? 'result' : 'results'}`
+      : 'No matches. Check the spelling, or try just the first few letters.';
+  };
+
+  const open = () => {
+    if (dialog.open) return;
+    input.value = '';
+    dialog.showModal();
+    input.focus();
+    loadIndex()
+      .then((entries) => (hint = suggest(entries)))
+      .catch(() => (hint = 'Type a word or a meaning.'))
+      .then(render);
+  };
+
+  document.querySelector('#search-open')!.addEventListener('click', open);
+  document.querySelector('#search-close')!.addEventListener('click', () => dialog.close());
+  input.addEventListener('input', render);
+
+  document.addEventListener('keydown', (event) => {
+    const typing = (event.target as HTMLElement).closest('input, textarea, [contenteditable]');
+    if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      open();
+    }
+  });
+
+  dialog.addEventListener('keydown', (event) => {
+    const links = [...list.querySelectorAll('a')];
+    if (event.key === 'Enter' && event.target === input) {
+      // Closing search returns focus to the last button used. Without this, Enter would press it too.
+      event.preventDefault();
+      links[0]?.click();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const next = links.indexOf(document.activeElement as HTMLAnchorElement) + (event.key === 'ArrowDown' ? 1 : -1);
+      if (next < 0) input.focus();
+      else links[Math.min(next, links.length - 1)]?.focus();
+    }
+  });
+
+  // Close on a click outside the panel, and when a result points at a word on this same page.
+  dialog.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target === dialog || target.closest('#search-results a')) dialog.close();
+  });
+</script>

@@ -1,0 +1,378 @@
+[
+  {
+    "name": "angry",
+    "icon": "💢",
+    "words": ["ire", "wrath", "exasperated", "vexation", "incensed", "chagrin", "pique", "resentment"]
+  },
+  {
+    "name": "annoying/irritating",
+    "icon": "😠",
+    "words": ["nettlesome", "vexing", "irksome", "exasperating", "grating", "trying"]
+  },
+  {
+    "name": "appearing true but not so",
+    "icon": "❌",
+    "words": ["ostensible", "specious", "sophistry", "casuistry", "fallacy", "delusion", "feign", "purport", "counterfeit"]
+  },
+  {
+    "name": "arrogant",
+    "icon": "🪙",
+    "words": ["haughty", "imperious", "impertinent", "presumptuous", "pomposity", "entitled", "lofty", "officious"]
+  },
+  {
+    "name": "attention to detail",
+    "icon": "📍",
+    "words": ["pedantic", "meticulous", "scrupulous", "punctilious", "sedulous", "fastidious", "captious", "painstaking", "exacting"]
+  },
+  {
+    "name": "boring",
+    "icon": "🥱",
+    "words": ["banal", "humdrum", "vapid", "insipid", "mundane", "tedious", "tedium", "prosaic", "monotonous", "commonplace", "pedestrian", "ennui", "dull", "trite", "platitudinous", "hackneyed"]
+  },
+  {
+    "name": "calm someone down",
+    "icon": "🕊️",
+    "words": ["appease", "placate", "mollify", "conciliate", "propitiate"]
+  },
+  {
+    "name": "challenging situation",
+    "icon": "💦",
+    "words": ["quandary", "predicament", "pickle", "conundrum", "plight", "dilemma", "imbroglio", "muddle"]
+  },
+  {
+    "name": "charitable/public welfare",
+    "icon": "💰",
+    "words": ["munificent", "beneficent", "largesse", "magnanimous", "benevolent", "humanitarian", "altruistic"]
+  },
+  {
+    "name": "charm or capture attention",
+    "icon": "🧿",
+    "words": ["enchant", "beguile", "mesmerize", "captivate", "enthrall", "dazzle", "bewitch"]
+  },
+  {
+    "name": "circulate or spread",
+    "icon": "🧑🏽‍🌾",
+    "words": ["propagate", "diffuse", "disseminate", "promulgate", "broadcast", "disperse", "circulate", "scatter"]
+  },
+  {
+    "name": "combative",
+    "icon": "🥊",
+    "words": ["truculent", "pugnacious", "belligerent", "bellicose"]
+  },
+  {
+    "name": "confused",
+    "icon": "🧩",
+    "words": ["flustered", "perplexed", "befuddled", "baffled", "confound", "flummoxed", "nonplussed", "bemused"]
+  },
+  {
+    "name": "conspire",
+    "icon": "🪰",
+    "words": ["scheme", "plot", "intrigue", "connive", "collude", "collaborate", "premeditate"]
+  },
+  {
+    "name": "criticize",
+    "icon": "👎🏽",
+    "words": ["upbraid", "decry", "denounce", "admonish", "reproach", "censure", "chastise", "opprobrium", "lambaste", "berate", "condemn", "excoriate", "blast", "castigate", "assail", "asperse", "chide"]
+  },
+  {
+    "name": "deep rooted and established",
+    "icon": "🪴",
+    "words": ["entrenched", "ingrained", "inveterate", "intrinsic", "innate", "rooted", "indelible", "congenital"]
+  },
+  {
+    "name": "determined",
+    "icon": "💪🏽",
+    "words": ["steadfast", "staunch", "stalwart", "unwavering", "resolute", "dedicated", "plucky", "spirited", "unfaltering", "mettlesome", "valiant"]
+  },
+  {
+    "name": "disciple",
+    "icon": "🛐",
+    "words": ["acolyte", "minion", "ideologue", "adherent", "devotee", "partisan", "lackey"]
+  },
+  {
+    "name": "disrespectful",
+    "icon": "👉🏽",
+    "words": ["brazen", "insolent", "impertinent", "impudent", "presumptuous", "irreverent", "derisive"]
+  },
+  {
+    "name": "do better than",
+    "icon": "⏫",
+    "words": ["surpass", "overshadow", "outpace", "outstrip", "eclipse", "outshine", "upstage"]
+  },
+  {
+    "name": "done secretly",
+    "icon": "🤫",
+    "words": ["clandestine", "surreptitious", "furtive", "covert", "stealthy"]
+  },
+  {
+    "name": "energetic and cheerful",
+    "icon": "🤩",
+    "words": ["buoyant", "vivacious", "boisterous", "ebullient", "exuberant", "jaunty", "vitality", "invigorate", "scintillating", "dazzling", "sanguine", "upbeat", "bullish", "jocund", "genial", "verve", "elan", "frenetic"]
+  },
+  {
+    "name": "escape difficulty",
+    "icon": "/icons/sign-out.svg",
+    "words": ["obviate", "sidestep", "skirt", "elude", "evade", "dodge"]
+  },
+  {
+    "name": "fake/fraudulent",
+    "icon": "/icons/error.svg",
+    "words": ["spurious", "sham", "bogus", "ersatz", "contrived", "plastic", "illusory"]
+  },
+  {
+    "name": "flexible",
+    "icon": "💃🏽",
+    "words": ["pliant", "plastic", "malleable", "ductile", "supple"]
+  },
+  {
+    "name": "fortunate timing/good luck",
+    "icon": "🔮",
+    "words": ["auspicious", "providential", "fortuitous", "serendipitous", "timely", "propitious", "fluky", "opportune"]
+  },
+  {
+    "name": "greedy",
+    "icon": "🤑",
+    "words": ["mercenary", "avaricious", "rapacious", "acquisitive", "miserly", "parsimonious", "stingy"]
+  },
+  {
+    "name": "harsh tone",
+    "icon": "📢",
+    "words": ["caustic", "scathing", "acrimonious", "trenchant", "astringent", "mordant", "acerbic", "virulent", "polemical", "abrasive"]
+  },
+  {
+    "name": "headstrong",
+    "icon": "🙅🏽‍♂️",
+    "note": "(determined to have one’s own way)",
+    "words": ["stubborn", "adamant", "obdurate", "obstinate", "willful", "intransigent", "unyielding", "unrelenting", "wayward"]
+  },
+  {
+    "name": "imaginative",
+    "icon": "💭",
+    "words": ["quixotic", "unrealistic", "utopian", "idealistic", "visionary", "inventive", "fanciful", "pipe dream"]
+  },
+  {
+    "name": "improve a negative feeling/situation",
+    "icon": "🦜",
+    "words": ["alleviate", "assuage", "mitigate", "ameliorate", "allay", "palliate"]
+  },
+  {
+    "name": "in bad taste",
+    "icon": "🤮",
+    "words": ["unseemly", "indecorous", "unbecoming", "inappropriate", "coarse", "indelicate"]
+  },
+  {
+    "name": "in early stages of  development",
+    "icon": "🌱",
+    "words": ["crude", "rudimentary", "nascent", "budding", "basal", "primitive", "embryonic", "incipient", "inchoate", "preliminary"]
+  },
+  {
+    "name": "inactive",
+    "icon": "💤",
+    "words": ["quiescent", "latent", "inert", "fallow", "idle", "slack", "dormant"]
+  },
+  {
+    "name": "inclination",
+    "icon": "⛰️",
+    "words": ["apt", "propensity", "proclivity", "penchant", "appetite", "fondness", "predilection"]
+  },
+  {
+    "name": "lacking effort/enthusiasm",
+    "icon": "😪",
+    "words": ["perfunctory", "desultory", "tepid", "cursory", "lukewarm", "superficial", "apathy", "idleness", "languor", "inertia"]
+  },
+  {
+    "name": "lacking energy",
+    "icon": "🔋",
+    "words": ["torpor", "sluggish", "lethargic", "languid", "lassitude", "enervation", "languor", "fatigue", "weary", "sapped"]
+  },
+  {
+    "name": "lacking importance",
+    "icon": "⭕",
+    "words": ["peripheral", "incidental", "auxiliary", "tangential", "trivial", "subordinate", "inferior", "trifling", "frivolous", "fringe"]
+  },
+  {
+    "name": "lacking morals",
+    "icon": "🤨",
+    "words": ["turpitude", "base", "sordid", "unscrupulous", "depravity", "vice", "villainy", "debauchery", "decadent", "wicked", "iniquity", "reprobate", "rascal", "wretch", "rogue"]
+  },
+  {
+    "name": "limit or restrict",
+    "icon": "⛔",
+    "words": ["curtail", "curb", "circumscribe", "truncate", "bridle", "bound"]
+  },
+  {
+    "name": "no longer useful",
+    "icon": "🗑️",
+    "words": ["obsolete", "anachronistic", "archaic", "antiquated", "outmoded"]
+  },
+  {
+    "name": "noisy",
+    "icon": "🔊",
+    "words": ["cacophonous", "clangor", "clamorous", "raucous", "rowdy", "obstreperous"]
+  },
+  {
+    "name": "novice/lacking experience",
+    "icon": "🧒🏽",
+    "words": ["fledgling", "neophyte", "artless", "callow", "jejune", "guileless", "tyro", "ingenuous"]
+  },
+  {
+    "name": "passionate",
+    "icon": "💚",
+    "words": ["ardent", "fervor", "zealous", "fervid", "fervent", "alacrity", "avid", "voracious"]
+  },
+  {
+    "name": "peaceful",
+    "icon": "☮️",
+    "words": ["serene", "tranquil", "placid", "still", "restful", "equanimity"]
+  },
+  {
+    "name": "peak",
+    "icon": "🗻",
+    "words": ["zenith", "apogee", "acme", "climax", "apex", "crescendo", "pinnacle"]
+  },
+  {
+    "name": "persuade using flattery",
+    "icon": "🧈",
+    "words": ["inveigle", "coax", "wheedle", "cajole", "lure", "fawn"]
+  },
+  {
+    "name": "pure",
+    "icon": "💎",
+    "words": ["pristine", "immaculate", "untarnished", "flawless", "unalloyed", "inviolate", "unmarred", "genuine", "authentic", "unspoiled"]
+  },
+  {
+    "name": "prove as false",
+    "icon": "❎",
+    "words": ["debunk", "refute", "gainsay", "controvert", "confute", "rebut", "repudiate"]
+  },
+  {
+    "name": "quick to change opinion/mood",
+    "icon": "🐇",
+    "words": ["fickle", "mercurial", "volatile", "capricious", "temperamental", "impulsive"]
+  },
+  {
+    "name": "rant/verbal abuse",
+    "icon": "📣",
+    "words": ["tirade", "diatribe", "harangue", "denunciation"]
+  },
+  {
+    "name": "recklessly daring",
+    "icon": "/icons/bomb.svg",
+    "words": ["foolhardy", "rash", "heedless", "imprudent", "temerity", "audacious", "unflinching"]
+  },
+  {
+    "name": "reject",
+    "icon": "/icons/no-entry.svg",
+    "words": ["abjure", "spurn", "repudiate", "renounce", "disavow", "forswear", "rebuff", "forgo"]
+  },
+  {
+    "name": "remove from a place/post",
+    "icon": "🚪",
+    "words": ["expel", "oust", "depose", "banish", "axe", "dispel", "extradite", "relegate", "topple"]
+  },
+  {
+    "name": "respect/appreciation",
+    "icon": "🙇🏽‍♂️",
+    "words": ["estimable", "deference", "reverence", "approbation", "venerate", "laudable", "homage", "obeisance", "adoration", "august", "eminent", "extol", "panegyrize"]
+  },
+  {
+    "name": "ridicule",
+    "icon": "🤣",
+    "words": ["scorn", "mock", "scoff", "denigrate", "contempt", "deride", "satirical", "lampoon"]
+  },
+  {
+    "name": "sad",
+    "icon": "☹️",
+    "words": ["despondent", "glum", "lugubrious", "morose", "dismal", "sulky", "mournful", "woeful", "doleful", "plaintive", "gloomy", "sullen", "crestfallen", "dejected", "depressed", "woebegone", "melancholy"]
+  },
+  {
+    "name": "self-evident",
+    "icon": "🤷🏽‍♂️",
+    "words": ["patent", "manifest", "axiomatic", "plain", "conspicuous", "overt", "blatant"]
+  },
+  {
+    "name": "short-sighted/limited outlook",
+    "icon": "🔦",
+    "words": ["insular", "parochial", "myopic", "provincial"]
+  },
+  {
+    "name": "showy",
+    "icon": "🕶️",
+    "words": ["ostentatious", "flamboyant", "panache", "affectation", "posturing", "ornate", "pretentious", "baroque"]
+  },
+  {
+    "name": "shy",
+    "icon": "😓",
+    "words": ["diffident", "bashful", "meek", "coy", "retiring", "demure", "timid", "timorous", "reclusive", "reticent", "unassuming", "inhibited", "quaking"]
+  },
+  {
+    "name": "skilled",
+    "icon": "🤹🏽‍♂️",
+    "words": ["adroit", "deft", "dexterity", "proficient", "prowess", "adept", "facility", "aptitude", "talented"]
+  },
+  {
+    "name": "slow down progress",
+    "icon": "🐌",
+    "words": ["hamper", "hinder", "obstruct", "inhibit", "impede", "(used figuratively) manacle", "stifle", "foil", "thwart", "forestall", "preclude", "impediment"]
+  },
+  {
+    "name": "speaking a lot",
+    "icon": "🗣️",
+    "words": ["loquacious", "garrulous", "prolix", "ponderous", "voluble", "verbose", "wordy"]
+  },
+  {
+    "name": "speaking very little",
+    "icon": "🙊",
+    "words": ["taciturn", "reserved", "laconic", "terse", "pithy", "succinct", "economy", "brevity", "concise", "unforthcoming"]
+  },
+  {
+    "name": "speaking more doing less",
+    "icon": "🔊",
+    "words": ["bombastic", "turgid", "pretentious", "glib", "inflated"]
+  },
+  {
+    "name": "surrender",
+    "icon": "🏳️",
+    "words": ["yield", "relent", "capitulate", "accede", "submit", "succumb"]
+  },
+  {
+    "name": "temporary",
+    "icon": "💨",
+    "words": ["transient", "evanescent", "ephemeral", "fleeting", "transitory", "momentary"]
+  },
+  {
+    "name": "tenacity",
+    "icon": "🐕",
+    "words": ["dogged", "pertinacious", "indefatigable", "resilient", "resolute", "perseverance"]
+  },
+  {
+    "name": "think deeply",
+    "icon": "🧠",
+    "words": ["ponder", "ruminate", "cogitate", "contemplate", "mull over", "deliberate", "brood over", "reflect"]
+  },
+  {
+    "name": "understood by few people",
+    "icon": "🪄",
+    "words": ["arcane", "recondite", "esoteric", "enigmatic", "mysterious", "obscure", "abstruse", "opaque", "inscrutable", "impenetrable", "cryptic", "turbid"]
+  },
+  {
+    "name": "unusual",
+    "icon": "👽",
+    "words": ["quirky", "idiosyncratic", "eccentric", "anomalous", "outlandish", "peculiar", "uncanny", "uncharacteristic", "exotic", "unconventional", "aberrant"]
+  },
+  {
+    "name": "very happy",
+    "icon": "😀",
+    "words": ["euphoric", "elated", "gleeful", "jubilant", "ecstatic", "rhapsody"]
+  },
+  {
+    "name": "wasteful",
+    "icon": "💸",
+    "words": ["squander", "profligate", "spendthrift", "prodigal", "splurge"]
+  },
+  {
+    "name": "well-spoken/written",
+    "icon": "✍🏽",
+    "words": ["articulate", "eloquent", "rhetoric", "diction", "oratory"]
+  }
+]
