@@ -106,8 +106,10 @@ import Icon from './Icon.astro';
     if (context) {
       const note = document.createElement('span');
       note.className = 'search-context';
-      note.textContent = `in ${context}`;
+      note.textContent = context;
       link.append(' ', note);
+      // The softer colour shows that this is the bucket. Screen readers need it in words.
+      link.setAttribute('aria-label', `${title} in ${context}`);
     }
 
     const item = document.createElement('li');
